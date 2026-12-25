@@ -1,0 +1,298 @@
+@import 'tailwindcss';
+
+/* ───────────────────────────────────────────────────────────
+ * Strictly 3-Color Design System
+ *   1. Neutral (White / Slate Grays / Charcoal Ink)
+ *   2. Primary (Deep Slate Navy: #0F2A44)
+ *   3. Accent  (Clean Royal Blue: #1D5FA7)
+ * ─────────────────────────────────────────────────────────── */
+:root {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+
+  /* 1. Neutral family */
+  --background: #F6F8FA;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --foreground: #0F172A;
+  --secondary: #F1F5F9;
+  --secondary-foreground: #334155;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* 2. Primary family (Deep Slate Navy) */
+  --primary: #0F2A44;
+  --primary-hover: #0A1E31;
+  --primary-soft: #E8EDF2;
+  --primary-foreground: #FFFFFF;
+  --sidebar: #0F2A44;
+  --sidebar-foreground: #FFFFFF;
+
+  /* 3. Accent family (Clean Royal Blue) */
+  --accent: #1D5FA7;
+  --accent-hover: #164B85;
+  --accent-soft: #EEF4FB;
+  --accent-border: #BDD4EE;
+  --accent-foreground: #FFFFFF;
+  --ring: #1D5FA7;
+
+  /* Semantic aliases mapped strictly to the 3 colors */
+  --success: #0F2A44;
+  --warning: #1D5FA7;
+  --danger: #0F2A44;
+
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global readable numeric alignment */
+table, .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible, consistent keyboard focus feedback */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Smooth tactile interaction classes */
+.ui-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.ui-card-interactive {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+.ui-card-interactive:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.ui-card-interactive:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+}
+.ui-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.ui-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-btn-primary {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border: 1px solid var(--accent);
+}
+.ui-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.ui-btn-navy {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid var(--primary);
+}
+.ui-btn-navy:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.ui-btn-outline {
+  background: var(--surface);
+  color: var(--secondary-foreground);
+  border: 1px solid var(--border);
+}
+.ui-btn-outline:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+
+.ui-btn-ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid transparent;
+}
+.ui-btn-ghost:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.ui-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.ui-input:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+.ui-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(29, 95, 167, 0.12);
+}
+
+.ui-row {
+  transition: background-color 0.1s ease;
+}
+.ui-row:hover {
+  background-color: var(--surface-subtle);
+}
+
+.ui-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13.5px;
+  font-weight: 450;
+  font-family: inherit;
+  text-align: left;
+  position: relative;
+  transition: background-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+}
+.ui-nav-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+.ui-nav-item:active {
+  transform: scale(0.99);
+}
+.ui-nav-item[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.ui-quick-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
+  font-family: inherit;
+  text-align: left;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.ui-quick-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(18px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Clean print layout */
+@media print {
+  aside, nav, header, .no-print {
+    display: none !important;
+  }
+  body, #root, main {
+    background: #FFFFFF !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "ecmaFeatures": {
+      "jsx": true
+    }
+  },
+  "env": {
+    "browser": true,
+    "es2022": true,
+    "node": true
+  },
+  "extends": ["eslint:recommended"],
+  "ignorePatterns": ["dist/", ".next/", ".vinext/", ".wrangler/", "coverage/", "worker-configuration.d.ts"],
+  "rules": {
+    "no-undef": "off",
+    "no-unused-vars": "off"
+  }
+}

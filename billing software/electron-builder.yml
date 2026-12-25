@@ -1,0 +1,25 @@
+appId: com.muralitraders.businesssuite
+productName: Murali Traders Business Management System
+directories:
+  output: release
+files:
+  - dist/**
+  - desktop/**
+  - assets/**
+  - package.json
+  - node_modules/better-sqlite3/**
+asar: true
+npmRebuild: false
+asarUnpack:
+  - node_modules/better-sqlite3/**
+artifactName: Murali-Traders-Business-Management-System-${version}-setup.${ext}
+win:
+  target:
+    - nsis
+  icon: assets/murali-traders-icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: assets/murali-traders-icon.ico
+  uninstallerIcon: assets/murali-traders-icon.ico
+  installerHeaderIcon: assets/murali-traders-icon.ico
