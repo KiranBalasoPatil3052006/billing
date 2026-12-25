@@ -5,18 +5,11 @@ This repository contains both projects:
 - `billing software/` — Offline-first desktop billing, inventory, purchasing, and accounting app (Electron, React, TypeScript, Vite, Tailwind CSS, SQLite `better-sqlite3`).
 - `murali-traders-cloud/` — Companion cloud licensing, device activation, heartbeat, and admin dashboard platform (Next.js / Vinext, Drizzle, Neon PostgreSQL).
 
-## Setup
+## Setup & Installation
 
-Install dependencies inside each folder (excluded from git; restored via lockfiles):
+See **[SETUP.md](./SETUP.md)** for full instructions, or run one of the automated setup scripts from the repository root:
 
-```bash
-cd "billing software"
-npm install
-```
+- **Windows (PowerShell):** `.\setup.ps1` (supports `-SkipDesktop`, `-SkipCloud`, `-Verify`)
+- **macOS / Linux (Bash):** `chmod +x setup.sh && ./setup.sh` (supports `--skip-desktop`, `--skip-cloud`, `--verify`)
 
-```bash
-cd "murali-traders-cloud"
-npm install
-```
-
-Copy `murali-traders-cloud/.env.example` to `murali-traders-cloud/.env.local` and configure local credentials (`.env.local` is intentionally excluded from git).
+Dependencies (`node_modules/`) and `murali-traders-cloud/.env.local` are intentionally excluded from git and restored during setup.
